@@ -110,7 +110,6 @@ plot_overall <- ggplot(complete_final, aes(relative_annual_wages, points)) +
   scale_color_manual(values = c("Other" = wharton_light_blue, "Big Six" = wharton_red)) +
   scale_x_continuous(labels = label_number(accuracy = 0.1), breaks = seq(0.5, 4, by = 0.5)) +
   scale_y_continuous(breaks = seq(20, 100, by = 20)) +
-  coord_cartesian(ylim = c(15, 103)) +
   labs(
     title = "Points vs. Relative Wage Bill",
     x = "Relative wage bill (1.0 = league median)",
@@ -118,7 +117,7 @@ plot_overall <- ggplot(complete_final, aes(relative_annual_wages, points)) +
     caption = paste0(
       "Each dot is one club-season (n = ",
       n_club_seasons,
-      "), 2013-14 through 2024-25. Source: processed club-season wage and points data."
+      "), 2013-14 through 2025-26. Source: processed club-season wage and points data."
     )
   ) +
   article_theme()
@@ -197,7 +196,7 @@ plot_interaction <- ggplot(interaction_centered, aes(payroll_centered, points_ce
     x = 0.52,
     y = 24,
     label = paste0("Other clubs: +", round(other_slope, 1), " points"),
-    color = wharton_light_blue,
+    color = wharton_blue,
     fill = "white",
     size = 3.8,
     fontface = "bold"

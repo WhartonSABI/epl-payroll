@@ -372,3 +372,8 @@ TSWLatexianTemp*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+
+# Local working note and generated figures
+/article/journal-draft.*
+/article/journal-references.bib
+/article/journal_figures/

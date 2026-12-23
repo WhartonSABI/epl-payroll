@@ -26,7 +26,7 @@ p <- ggplot(complete_final, aes(x = relative_annual_wages, y = points, color = b
   labs(
     x = "Relative annual payroll (vs season median)",
     y = "Points",
-    title = "Points vs relative payroll, Premier League 2013-14 through 2024-25",
+    title = "Points vs relative payroll, Premier League 2013-14 through 2025-26",
     color = NULL
   ) +
   theme_minimal()

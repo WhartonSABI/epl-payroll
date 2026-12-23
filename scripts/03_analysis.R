@@ -96,14 +96,14 @@ model_fit <- bind_rows(
 dir.create("outputs", showWarnings = FALSE)
 write.table(
   model_estimates,
-  "outputs/model_estimates.csv.gz",
+  gzfile("outputs/model_estimates.csv.gz"),
   sep = ",",
   quote = FALSE,
   row.names = FALSE
 )
 write.table(
   model_fit,
-  "outputs/model_fit.csv.gz",
+  gzfile("outputs/model_fit.csv.gz"),
   sep = ",",
   quote = FALSE,
   row.names = FALSE

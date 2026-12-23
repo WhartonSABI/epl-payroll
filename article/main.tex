@@ -68,9 +68,9 @@ That is the question this analysis tries to answer.
 
 \section{How We Measure Spending}
 
-We use Premier League club-season data from 2013--14 through 2024--25 from FBRef. For each club-season, the data include the club, season, league points, and annual player wage bill in pounds.
+We use 260 Premier League club-seasons from 2013--14 through 2025--26. We take annual player wage estimates in pounds from FBref's squad wage tables, which use Capology data. League points come from FBref through 2024--25 and from the \href{https://www.premierleague.com/en/tables/premier-league/2025-26}{Premier League's final table} for 2025--26.
 
-Because wages rise over time across the league, raw wage bills are not directly comparable across seasons. A \pounds{}100 million payroll means something different in 2013--14 than it does in 2024--25.
+Because wages rise over time across the league, raw wage bills are not directly comparable across seasons. A \pounds{}100 million payroll means something different in 2013--14 than it does in 2025--26.
 
 To account for that, we scale each club's payroll by the league median in that season:
 \[
@@ -81,7 +81,7 @@ A value of \(W_{it}=1\) means the club spent exactly the league median. A value 
 
 This scaling gives the estimates a useful interpretation: the expected change in league points associated with increasing payroll by one league-median wage bill.
 
-For the 2024--25 season, the league-median wage bill is approximately \pounds{}70.6 million. We use that figure when translating model estimates into pounds per expected point.
+For the 2025--26 season, the league-median wage bill is approximately \pounds{}81.8 million. We use that figure when translating model estimates into pounds per expected point.
 
 \section{The First Look: Money and Points Move Together}
 
@@ -89,12 +89,12 @@ Start with the broadest version of the question: across the whole league, do hig
 
 Yes. Very clearly.
 
-A pooled regression of points on relative wage bill suggests that increasing payroll by one league-median wage bill is associated with about 18.20 additional points. In 2024--25 money, that works out to roughly \pounds{}3.88 million per expected point.
+A pooled regression of points on relative wage bill suggests that increasing payroll by one league-median wage bill is associated with about 18.11 additional points. In 2025--26 money, that works out to roughly \pounds{}4.52 million per expected point.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{01_overall_relationship.png}
-\caption*{\textbf{High-payroll clubs tend to earn more points.} Each dot is one club-season (\(n=240\)). The pooled line shows the strong league-wide association between relative payroll and points before accounting for persistent differences across clubs.}
+\caption*{\textbf{High-payroll clubs tend to earn more points.} Each dot is one club-season (\(n=260\)). The pooled line shows the strong league-wide association between relative payroll and points before accounting for persistent differences across clubs.}
 \end{figure}
 
 This is the version of the story most fans would expect. Spend more, get better players, earn more points.
@@ -129,12 +129,12 @@ In plain English, this gives each club its own baseline. Instead of asking wheth
 
 That changes the result substantially.
 
-Once club fixed effects are included, the payroll coefficient falls from 18.20 to 3.69 and is not statistically significant (\(p=0.280\)). In 2024--25 money, the point estimate would imply about \pounds{}19.16 million per expected point, but that figure should not be treated as a reliable decision rule because the estimate is imprecise.
+Once club fixed effects are included, the payroll coefficient falls from 18.11 to 3.01 and is not statistically significant (\(p=0.350\)). The estimate is too imprecise to give a reliable figure for pounds per expected point.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{02_team_effects.png}
-\caption*{\textbf{The relationship weakens within clubs.} Each dot is a within-club deviation from that club's average payroll and points (\(n=240\)). The fitted line is shallow and imprecise, and the zero lines mark each club's average.}
+\caption*{\textbf{The relationship weakens within clubs.} Each dot is a within-club deviation from that club's average payroll and points (\(n=260\)). The fitted line is shallow and imprecise, and the zero lines mark each club's average.}
 \end{figure}
 
 This is where the simple spending story breaks down. Payroll is very good at identifying which clubs tend to be strong. It is much less reliable, on average, at predicting whether a club improves when it spends more than usual.
@@ -176,11 +176,11 @@ Here, \(\text{BigSix}=1\) for Arsenal, Chelsea, Liverpool, Manchester City, Manc
 
 This is the main result of the analysis.
 
-For non--Big-Six clubs, increasing payroll by one league-median wage bill is associated with about 22.72 additional expected points. The estimate is highly significant (\(p=9.8\times 10^{-5}\)). Using the 2024--25 median wage bill of \pounds{}70.6 million, that corresponds to roughly \pounds{}3.11 million per expected point.
+For non--Big-Six clubs, increasing payroll by one league-median wage bill is associated with about 19.51 additional expected points (\(p=2.8\times 10^{-4}\)). Using the 2025--26 median wage bill of \pounds{}81.8 million, that corresponds to roughly \pounds{}4.20 million per expected point.
 
-The Big Six interaction coefficient is \(-28.37\). That means the estimated Big Six payroll slope is 28.37 points lower than the non--Big-Six slope. Combining the two terms gives an implied Big Six wage slope of
+The Big Six interaction coefficient is \(-25.31\). That means the estimated Big Six payroll slope is 25.31 points lower than the non--Big-Six slope. Combining the two terms gives an implied Big Six wage slope of
 \[
-22.72-28.37=-5.65.
+19.51-25.31=-5.80.
 \]
 
 That negative number should not be read as evidence that spending actively hurts Big Six clubs. A better interpretation is that, within the observed Big Six range, we do not find a reliable positive relationship between additional payroll and additional league points.
@@ -188,7 +188,7 @@ That negative number should not be read as evidence that spending actively hurts
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{03_big_six_interaction.png}
-\caption*{\textbf{Payroll returns differ sharply by club type.} Each dot is a within-club deviation from that club's average payroll and points (\(n=240\)). The interaction model implies a steep positive within-club payroll slope for non--Big-Six clubs, but a flat-to-negative and statistically unclear slope for Big Six clubs.}
+\caption*{\textbf{Payroll returns differ sharply by club type.} Each dot is a within-club deviation from that club's average payroll and points (\(n=260\)). The interaction model implies a steep positive within-club payroll slope for non--Big-Six clubs, but a flat-to-negative and statistically unclear slope for Big Six clubs.}
 \end{figure}
 
 Payroll therefore looks less like a universal points machine and more like a ladder. It appears most valuable for clubs trying to climb into a higher competitive tier, not for clubs already operating at the top of the market.
@@ -205,11 +205,11 @@ For clubs outside the elite tier, the mechanism is intuitive: higher wages can e
 \toprule
 \textbf{Model} & \textbf{Coefficient} & \textbf{Estimate} & \textbf{p-value} & \textbf{Plain-English interpretation} \\
 \midrule
-Pooled linear & Relative wage bill & 18.20 & $<0.001$ & Strong league-wide association \\
-Club fixed effects & Relative wage bill & 3.69 & 0.280 & Weak average within-club association \\
-Interaction model & Non--Big-Six wage slope & 22.72 & $9.8\times 10^{-5}$ & Strong positive non--Big-Six association \\
-Interaction model & Big Six interaction & $-28.37$ & $6.9\times 10^{-5}$ & Big Six slope is much flatter \\
-Interaction model & Implied Big Six wage slope & $-5.65$ & -- & No clear Big Six wage return \\
+Pooled linear & Relative wage bill & 18.11 & $<0.001$ & Strong league-wide association \\
+Club fixed effects & Relative wage bill & 3.01 & 0.350 & Weak average within-club association \\
+Interaction model & Non--Big-Six wage slope & 19.51 & $2.8\times 10^{-4}$ & Strong positive non--Big-Six association \\
+Interaction model & Big Six interaction & $-25.31$ & $1.5\times 10^{-4}$ & Big Six slope is much flatter \\
+Interaction model & Implied Big Six wage slope & $-5.80$ & 0.135 & No clear Big Six wage return \\
 \bottomrule
 \end{tabular}
 }

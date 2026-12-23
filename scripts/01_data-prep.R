@@ -12,20 +12,32 @@ if (length(missing_packages) > 0) {
 
 library(dplyr)
 
-wages <- read.csv("data/raw/wages_14-25.csv.gz", stringsAsFactors = FALSE)
-points <- read.csv("data/raw/points_14-25.csv.gz", stringsAsFactors = FALSE)
+wages <- read.csv("data/raw/wages_14-26.csv.gz", stringsAsFactors = FALSE)
+points <- read.csv("data/raw/points_14-26.csv.gz", stringsAsFactors = FALSE)
+keys <- c("season", "team")
+
+for (input in list(points, wages)) {
+  if (anyNA(input[keys]) || anyDuplicated(input[keys]) || any(table(input$season) != 20L)) {
+    stop("Each input must have 20 distinct clubs per season and no missing club-season keys.", call. = FALSE)
+  }
+}
+
+if (any(!is.finite(points$points) | points$points < 0) ||
+    any(!is.finite(wages$annual_wages_gbp) | wages$annual_wages_gbp <= 0)) {
+  stop("Expected nonnegative points and positive annual wages for all club-seasons.", call. = FALSE)
+}
 
 complete <- points |>
-  inner_join(wages, by = c("season", "team")) |>
+  inner_join(wages, by = keys, unmatched = "error") |>
   select(season, team, points, annual_wages_gbp)
 
 dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
 write.table(
   complete,
-  "data/processed/complete_14-25.csv.gz",
+  gzfile("data/processed/complete_14-26.csv.gz"),
   sep = ",",
   quote = FALSE,
   row.names = FALSE
 )
 
-message("Wrote data/processed/complete_14-25.csv.gz (", nrow(complete), " rows)")
+message("Wrote data/processed/complete_14-26.csv.gz (", nrow(complete), " rows)")
