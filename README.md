@@ -1,6 +1,6 @@
 # Can Premier League Clubs Buy Points?
 
-**[Read the research note (PDF)](article/research-note.pdf)** · [Browse the data](data/processed/complete_14-26.csv) · [LaTeX source](article/research-note.tex) · [Web figures](article/note_figures/web/)
+**[Read the research note (PDF)](article/research-note.pdf)** · [Browse the data](data/processed/complete_14-26.csv) · [LaTeX source](article/research-note.tex) · [Web figures](article/figures/web/)
 
 Jonathan Pipping-Gamón, Sam Reiner, James Duong, and Abraham J. Wyner
 
@@ -16,7 +16,7 @@ The [source files](data/raw/) contain points and wage estimates from FBref throu
 
 ## Figures and PDF
 
-The [article folder](article/) contains the note and everything needed to compile it. The [figure folder](article/note_figures/) includes four vector plots and the least-squares illustration. The five [web PNGs](article/note_figures/web/) are 2,560 pixels wide and also available [together as a ZIP](article/note_figures/epl-payroll-web-figures.zip).
+The [article folder](article/) contains the note and everything needed to compile it. The [figure folder](article/figures/) includes four vector plots and the least-squares illustration. The five [web PNGs](article/figures/web/) are 2,560 pixels wide and also available [together as a ZIP](article/figures/epl-payroll-web-figures.zip).
 
 To rebuild the PDF using the supplied figures, run the following from the repository root with a LaTeX distribution that includes `latexmk`.
 

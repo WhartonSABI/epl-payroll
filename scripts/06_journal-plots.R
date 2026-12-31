@@ -14,7 +14,7 @@ centered <- data |>
   ungroup() |>
   mutate(weight = payroll_centered^2 / sum(payroll_centered^2))
 
-plot_dir <- "article/note_figures"
+plot_dir <- "article/figures"
 dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
 navy <- "#011F5B"
 neutral <- "#627F96"
