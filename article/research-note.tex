@@ -1,0 +1,207 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=1in,vmargin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{authblk}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\Authfont}{\normalsize}
+\setlength{\emergencystretch}{1em}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\urlstyle{same}
+
+% Use the web PNGs if saved alongside this source, or the project figures.
+\graphicspath{{note_figures/}{figures/}}
+\newcommand{\notegraphic}[3][\linewidth]{%
+  \IfFileExists{#3}{\includegraphics[width=#1]{#3}}{\includegraphics[width=#1]{#2}}%
+}
+
+\linespread{0.98}
+
+\title{\vspace{-1.6em}Can Premier League Clubs Buy Points?}
+\author{Jonathan Pipping-Gam\'on, Sam Reiner, James Duong, and Abraham J. Wyner}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+How often does the club with the largest payroll win the Premier League?
+In the 13 seasons from 2013--14 through 2025--26, it won just once---exactly as often as the club with the 17th-largest payroll.
+Those two champions were Manchester City in 2013--14 and, famously, Leicester City in 2015--16.
+
+The other 11 champions all ranked between second and fifth in payroll.
+And despite winning the same number of titles, the clubs ranked first averaged 71 points per season, compared with just 44 for those ranked 17th.
+
+Just how closely does a club's payroll track its success in the Premier League?
+And if we followed the same club over several seasons, would we find that its better seasons tend to be its more expensive ones?
+
+\section*{Comparing Clubs Across the League}
+
+When a Premier League club signs a new player, the transfer fee usually makes the headlines.
+Yet a club can spend considerably more on its squad from one season to the next without bringing in anyone new.
+A striker who's just scored 25 goals, for instance, may be in a good position to negotiate a higher salary, especially if other clubs are trying to sign him.
+Transfer fees miss that kind of spending, so we use Capology's estimates of each club's annual player payroll instead.
+\href{https://github.com/WhartonSABI/epl-payroll/blob/885e9512384ff703b80c07c60bac6ebeab853039/data/processed/complete_14-26.csv}{\textcolor{blue!65!black}{\underline{Our dataset}}} pairs each estimate with the club's point total for that season.
+
+Between 2013--14 and 2025--26, the league median rose from \pounds{}35.5 million to \pounds{}81.8 million.
+A club could have doubled its payroll over that span and still lost ground to the rest of the league.
+To compare spending across seasons, we divide each club's payroll by that season's league median and call the result its \emph{relative payroll}.
+Figure~\ref{fig:pooled} shows points against relative payroll for all 35 clubs that played in the Premier League over those 13 seasons.
+
+\begin{figure}[H]
+  \centering
+  \notegraphic{pooled.pdf}{epl-figure-1-across-clubs.png}
+  \caption{Premier League points and relative payroll, 2013--14 through 2025--26.
+  Each dot represents one club in one season.
+  A relative payroll of 1 corresponds to that season's league median, and a relative payroll of 2 to twice the median.
+  The fitted line has a slope of 18.1 (95\% confidence interval: 10.9 to 25.3, with standard errors clustered by club).}
+  \label{fig:pooled}
+\end{figure}
+
+We fit a regression line to all 260 club-seasons.
+When the gap between two clubs' payrolls equals the league median, the bigger spender earns about 18 more points on average.
+That's the difference between drawing nine matches and winning all nine.
+
+\section*{Comparing a Club with Itself}
+
+It's tempting to read the slope in Figure~\ref{fig:pooled} as the payoff to spending: raise your payroll by the league median and gain about 18 points.
+But the line pools all 35 clubs, and the big spenders differ from the small ones in many ways besides payroll.
+A club with a large stadium and fans around the world can afford higher salaries, and it may also have better coaches, scouts, and training facilities.
+Such a club could spend more and win more than its rivals every year, even if changing its own payroll had no effect on its points.
+The slope in Figure~\ref{fig:pooled} therefore can't tell us what happens to a given club's points as its payroll changes.
+
+To get closer to an answer, we compare each club with itself (Figure~\ref{fig:within}).
+For each season, we subtract the club's average point total from the number of points it earned and do the same for relative payroll.
+This allows us to control for the advantages some clubs enjoy year after year, whether from a larger stadium or a worldwide following.
+
+\begin{figure}[H]
+  \centering
+  \notegraphic{within.pdf}{epl-figure-2-within-clubs.png}
+  \caption{Points and relative payroll compared with each club's own averages.
+  Each dot represents one club in one season, and zero on each axis marks that club's average.
+  The fitted line has a slope of 3.0 (95\% confidence interval: $-8.5$ to 14.5, with standard errors clustered by club).
+  A regression with club fixed effects gives the same slope.}
+  \label{fig:within}
+\end{figure}
+
+When we compare each club with itself, the slope falls from 18.1 to 3.0.
+If a club's payroll exceeds its own average by an amount equal to the league median, we'd expect only about 3 more points that season, the value of a single win.
+At first glance, payroll tells us considerably more about which \emph{clubs} tend to have good seasons than about which \emph{seasons} tend to be good ones for a particular club.
+
+\section*{The Big Six and the Rest of the League}
+
+Look back at the 47 dots in Figure~\ref{fig:pooled} representing clubs that spent at least twice the league median.
+Every one belongs to a member of the \emph{Big Six}: Arsenal, Chelsea, Liverpool, Manchester City, Manchester United, or Tottenham Hotspur.
+
+You can't see this in Figure~\ref{fig:within}, where zero means something different for every club.
+Chelsea's average relative payroll, for instance, was nearly twice Aston Villa's.
+Even Villa's largest relative payroll was below Chelsea's smallest.
+If both clubs raised their relative payrolls by the same amount, should we expect the same change in points?
+The regression in Figure~\ref{fig:within} \emph{assumes} so: each club has its own averages, but all 35 share one slope.
+
+Figure~\ref{fig:partition} drops that assumption.
+We fit two lines to the same data, one for the Big Six and one for everyone else.
+
+\begin{figure}[H]
+  \centering
+  \notegraphic{partition.pdf}{epl-figure-3-big-six-and-other-clubs.png}
+  \caption{Separate regression lines for the Big Six (red) and the other 29 clubs (blue).
+  The slopes are $-5.8$ for the Big Six (95\% confidence interval: $-17.7$ to 6.1) and 19.5 for the other clubs (1.0 to 38.0), with standard errors clustered by club.}
+  \label{fig:partition}
+\end{figure}
+
+The consequence is really interesting: outside the Big Six, clubs tend to earn more points in the seasons when they spend more.
+Their slope is 19.5, even steeper than the 18.1 we found when we pooled all the clubs together.
+An increase of 0.10 in relative payroll (10\% of the league median) comes with about 2 more points, the difference between a draw and a win.
+For the Big Six, the same increase comes with about 0.6 \emph{fewer} points.
+
+We'd hesitate to conclude that the Big Six do worse in their more expensive seasons (the confidence interval for their slope includes zero), but we have much stronger evidence that the two slopes differ.
+For that same increase of 0.10, the gap between the lines is 2.5 points, with a 95\% confidence interval from 0.5 to 4.5.
+
+\section*{Why the Big Six Have So Much Leverage}
+
+Seven out of every ten dots in Figure~\ref{fig:partition} are blue.
+So why is the slope in Figure~\ref{fig:within} so much closer to that of the red line?
+
+Because some dots have more say than others.
+Think of the line as a seesaw that pivots at the origin, where every club has its usual relative payroll and point total.
+A push near the pivot barely tilts a seesaw, and the same push at the end tilts it a lot.
+Similarly, the farther a dot lies from zero on the horizontal axis, the more \emph{leverage} it has over the slope.
+
+To see how much more, let's fit a line through the origin to the two hypothetical seasons below.
+The second dot is twice as far to the right of zero as the first and twice as far above it.
+
+\noindent\makebox[\linewidth]{\notegraphic[0.90\linewidth]{weight-example.png}{epl-illustration-before-figure-4.png}}
+
+The solid line fits both seasons perfectly.
+The dotted line falls one point short in the first season and two in the second.
+In fact, \emph{any} line through the origin that misses the first dot will miss the second by twice as much.
+
+Throughout this note, we've fit our regression lines using \emph{least squares}, which selects the line that minimizes the sum of squared errors.
+For the dotted line, that sum is the combined area of the two shaded squares.
+A two-point miss contributes four times as much to that area as a one-point miss.
+So although the two seasons agree perfectly about the slope, the second has four times the leverage.
+
+Now look back at Figure~\ref{fig:partition}.
+The dots farthest to the left and right are red, in part because the Big Six have larger payrolls.
+Suppose one club typically spends the league median and another three times as much.
+If each club's relative payroll is 10\% above its own average, the first dot lies 0.10 to the right of zero and the second 0.30.
+At three times the distance, the second dot has nine times the leverage.
+
+Figure~\ref{fig:weights} scales each dot according to its leverage.
+
+\begin{figure}[H]
+  \centering
+  \notegraphic{weights.pdf}{epl-figure-4-regression-weights.png}
+  \caption{Each dot's area represents its leverage, or the weight it carries in determining the slope in Figure~\ref{fig:within}.
+  That weight is proportional to the square of the dot's horizontal distance from zero.
+  We've circled the nine dots with the most leverage.}
+  \label{fig:weights}
+\end{figure}
+
+The nine circled dots, all of them red, have nearly as much leverage as all 182 blue dots combined (32.5\% of the total versus 34.8\%).
+In all, the Big Six account for just 30\% of the club-seasons but 65\% of the weight.
+If we average the two slopes in Figure~\ref{fig:partition} using each group's share of the leverage, we get the slope in Figure~\ref{fig:within}.
+\[
+  0.348(19.51) + 0.652(-5.80) \approx 3.01.
+\]
+So although the blue dots outnumber the red ones by more than two to one, the red line carries nearly twice as much weight.
+
+\section*{Can Clubs Buy Points?}
+
+We began by asking whether a club's better seasons tend to be its more expensive ones.
+Outside the Big Six, they \emph{do}.
+We nearly missed that relationship by fitting a single regression line to the entire league.
+The Big Six are just six of the Premier League's 20 clubs each season, but their payrolls vary so much that they had nearly two-thirds of the leverage over our slope.
+
+For the other clubs, a difference in payroll equal to 10\% of the league median, or about \pounds{}8.2 million in 2025--26, corresponded to about two points, on average.
+A club in danger of relegation might well be willing to spend that much.
+But would the extra money \emph{buy} those two points?
+
+Our analysis alone can't answer that question.
+An owner would like to know how the same club would fare in the same season under two different budgets.
+We only ever see one of them.
+
+Comparing a club with itself accounts for lasting differences between clubs, but other sources of confounding remain.
+Several years of good recruiting can leave a club with a team that's both hard to beat and expensive to keep together, which could make payroll look more valuable than it is.
+A run of injuries can drive up spending on replacements while hurting the club's results, which could make payroll look less valuable.
+
+Still, the owner of a club outside the Big Six has more reason to ask that question than Figure~\ref{fig:within} alone would suggest.
+Two points might well be worth \pounds{}8.2 million to a club facing relegation.
+Whether \pounds{}8.2 million would buy them remains an open question.
+
+\medskip
+{\small\itshape We thank the participants in the Wharton Sports Research Seminar for their feedback.\par}
+
+\end{document}

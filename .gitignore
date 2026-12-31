@@ -373,7 +373,5 @@ TSWLatexianTemp*
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
 
-# Local working note and generated figures
-/article/journal-draft.*
-/article/journal-references.bib
-/article/journal_figures/
+# Earlier drafts and Overleaf backups stay local
+/article/archive/

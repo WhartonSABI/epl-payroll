@@ -1,3 +1,4 @@
+# Optional alternative plots. Script 06 produces the research note figures.
 source("scripts/00_common.R")
 
 required_plot_packages <- c("ggplot2", "scales")
@@ -17,7 +18,7 @@ if (length(missing_plot_packages) > 0) {
 library(ggplot2)
 library(scales)
 
-plot_dir <- "article"
+plot_dir <- "plots"
 dir.create(plot_dir, showWarnings = FALSE)
 
 wharton_blue <- "#011F5B"
@@ -228,4 +229,4 @@ plot_interaction <- ggplot(interaction_centered, aes(payroll_centered, points_ce
 
 save_article_plot(plot_interaction, "03_big_six_interaction.png")
 
-message("Saved article plots to ", normalizePath(plot_dir))
+message("Saved alternative plots to ", normalizePath(plot_dir))

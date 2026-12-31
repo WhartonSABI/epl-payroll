@@ -32,12 +32,10 @@ complete <- points |>
   select(season, team, points, annual_wages_gbp)
 
 dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
-write.table(
-  complete,
-  gzfile("data/processed/complete_14-26.csv.gz"),
-  sep = ",",
-  quote = FALSE,
-  row.names = FALSE
-)
+# GitHub displays the plain CSV as a table. The analysis reads the gzip copy.
+csv_path <- "data/processed/complete_14-26.csv"
+for (destination in list(csv_path, gzfile(paste0(csv_path, ".gz")))) {
+  write.csv(complete, destination, quote = FALSE, row.names = FALSE)
+}
 
-message("Wrote data/processed/complete_14-26.csv.gz (", nrow(complete), " rows)")
+message("Wrote ", csv_path, " and its gzip copy (", nrow(complete), " rows)")

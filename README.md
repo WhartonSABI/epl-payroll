@@ -1,71 +1,44 @@
-# EPL Payroll and Points
+# Can Premier League Clubs Buy Points?
 
-This repository supports an article for Wharton Sports Analytics and Business Initiative on the relationship between Premier League wage spending and league points from 2013-14 through 2025-26. The analysis covers 260 club-seasons across 13 completed seasons.
+**[Read the research note (PDF)](article/research-note.pdf)** · [Browse the data](data/processed/complete_14-26.csv) · [LaTeX source](article/research-note.tex) · [Web figures](article/note_figures/web/)
 
-The main result is that payroll and points are strongly related in pooled league data, but the average within-club relationship weakens once club identity is controlled for. The clearest split is in the interaction model: payroll is strongly associated with points for non-Big-Six clubs, while the Big Six slope is statistically unclear.
+Jonathan Pipping-Gamón, Sam Reiner, James Duong, and Abraham J. Wyner
 
-## Data Sources
+*A research note from the Wharton Sports Analytics and Business Initiative*
 
-The raw files keep the historical FBref data through 2024-25. For 2025-26, the points are from the [Premier League's final table](https://www.premierleague.com/en/tables/premier-league/2025-26), and the wages are the annual squad wages in pounds from [FBref's Squad Wages table](https://fbref.com/en/comps/9/2025-2026/wages/2025-2026-Premier-League-Wages), supplied by Capology. The 2025-26 data were retrieved on November 16, 2026. Club names follow the historical files so a returning club keeps the same identity. The wage figures are estimates and can differ from actual club wage spending.
+Do clubs tend to earn more points in the seasons when they spend more? Outside the Big Six, a difference in payroll equal to 10% of the league median corresponded to about two points on average. Fitting a single regression line to all 35 clubs nearly obscured that relationship. The Big Six accounted for 30% of the observations but 65% of the weight in the common slope. The note explains why and what we can infer about the payoff to raising payroll.
 
-## Repository Structure
+## Data
 
-- `data/raw/`: source wage and points CSVs.
-- `data/processed/`: merged club-season dataset used by the models.
-- `scripts/`: reproducible R pipeline.
-- `outputs/`: model estimates and fit statistics.
-- `article/`: LaTeX article, publication figures, and compiled PDF.
-- `plots/`: exploratory plot output.
+The [club-season table](data/processed/complete_14-26.csv) contains 260 rows covering 13 Premier League seasons from 2013–14 through 2025–26. Each row gives the season, club, league points and estimated annual player payroll in pounds. We calculate relative payroll by dividing each club’s payroll by that season’s league median.
 
-## Requirements
+The [source files](data/raw/) contain points and wage estimates from FBref through 2024–25. For 2025–26, we used the [Premier League’s final table](https://www.premierleague.com/en/tables/premier-league/2025-26) and [FBref’s squad wages](https://fbref.com/en/comps/9/2025-2026/wages/2025-2026-Premier-League-Wages), retrieved on November 16, 2026. Capology supplies the payroll estimates. We use consistent club names across seasons, including after relegation and promotion.
 
-The analysis uses R with these packages:
+## Figures and PDF
 
-- `dplyr` (1.1.0 or later)
-- `ggplot2`
-- `scales`
+The [article folder](article/) contains the note and everything needed to compile it. The [figure folder](article/note_figures/) includes four vector plots and the least-squares illustration. The five [web PNGs](article/note_figures/web/) are 2,560 pixels wide and also available [together as a ZIP](article/note_figures/epl-payroll-web-figures.zip).
 
-To build the PDF, install a LaTeX distribution with `latexmk`.
-
-## Reproduce The Pipeline
-
-Run these commands from the repository root:
-
-```sh
-Rscript scripts/01_data-prep.R
-Rscript scripts/02_eda.R
-Rscript scripts/03_analysis.R
-Rscript scripts/04_article-plots.R
-```
-
-Then compile the article:
+To rebuild the PDF using the supplied figures, run the following from the repository root with a LaTeX distribution that includes `latexmk`.
 
 ```sh
 cd article
-latexmk -pdf -interaction=nonstopmode main.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error research-note.tex
 ```
 
-## Key Outputs
+## Reproduce the analysis
 
-- `outputs/model_estimates.csv.gz`: coefficient estimates used in the article.
-- `outputs/model_fit.csv.gz`: adjusted R-squared, residual standard error, and sample size by model.
-- `article/01_overall_relationship.png`: pooled payroll-points relationship.
-- `article/02_team_effects.png`: within-club demeaned relationship.
-- `article/03_big_six_interaction.png`: Big Six vs non-Big-Six interaction slopes.
-- `article/main.pdf`: compiled article draft.
-
-## Clustered inference
-
-After the main pipeline, run the following commands from the repository root.
-The inference script requires `clubSandwich` (tested with version 0.7.0).
+We tested the analysis with R 4.6.0, dplyr 1.2.1, clubSandwich 0.7.0 and ggplot2 4.0.3. The data merge requires dplyr 1.1.0 or later. Run these commands from the repository root.
 
 ```sh
+Rscript scripts/01_data-prep.R
+Rscript scripts/03_analysis.R
 Rscript scripts/05_journal-inference.R
 Rscript scripts/06_journal-plots.R
 ```
 
-The first script writes club-clustered CR2 standard errors, Satterthwaite
-tests and confidence intervals to `outputs/journal_inference.csv.gz`.
-The group slopes and their weights in the common within-club slope are in
-`outputs/journal_partition.csv.gz`. The second script generates comparison
-and slope figures locally in `article/journal_figures/`.
+- Script 01 merges payroll and points and writes both the browsable CSV and the compressed copy used by the models.
+- Script 03 writes coefficient estimates and model fit statistics to [outputs/](outputs/).
+- Script 05 computes the confidence intervals reported in the note using club-clustered CR2 standard errors and Satterthwaite degrees of freedom (`journal_inference.csv.gz`). It also calculates each group’s slope and weight in the common slope (`journal_partition.csv.gz`).
+- Script 06 regenerates the four numbered PDF figures. The illustration and web PNGs are supplied separately.
+
+Scripts 02 and 04 optionally generate exploratory and alternative plots in [plots/](plots/). Script 04 also uses `scales`.
